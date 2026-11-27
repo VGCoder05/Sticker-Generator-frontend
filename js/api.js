@@ -1,8 +1,8 @@
-const API_BASE = '/api';
+
 
 export async function apiRequest(path, options = {}) {
   const isFormData = options.body instanceof FormData;
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(`${VITE_API_BASE}${path}`, {
     ...options,
     headers: { ...(isFormData ? {} : { 'Content-Type': 'application/json' }), ...(options.headers || {}) }
   });
