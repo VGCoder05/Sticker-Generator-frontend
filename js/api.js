@@ -1,4 +1,4 @@
-const VITE_API_BASE = "%VITE_API_BASE%";
+const VITE_API_BASE = import.meta.env.VITE_API_BASE;
 
 export async function apiRequest(path, options = {}) {
   const isFormData = options.body instanceof FormData;
